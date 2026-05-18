@@ -1,0 +1,261 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.phone-wrap {
+  display: flex; justify-content: center;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-lg);
+  padding: 24px 16px;
+}
+.phone {
+  width: 340px;
+  border-radius: 36px;
+  border: 8px solid #1a1a1a;
+  overflow: hidden;
+  background: #e5ddd5;
+  display: flex; flex-direction: column;
+  min-height: 580px;
+}
+.phone-header {
+  background: #075e54;
+  padding: 10px 14px 8px;
+  display: flex; align-items: center; gap: 10px;
+}
+.avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #25d366;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 15px; font-weight: 500; color: white;
+  font-family: Arial, sans-serif; flex-shrink: 0;
+}
+.contact-info { flex: 1; }
+.contact-name { font-size: 14px; font-weight: 500; color: white; font-family: Arial, sans-serif; }
+.contact-status { font-size: 11px; color: rgba(255,255,255,0.7); font-family: Arial, sans-serif; }
+.header-icons { display: flex; gap: 14px; color: rgba(255,255,255,0.85); font-size: 18px; }
+
+.messages-area {
+  flex: 1;
+  padding: 10px 10px 6px;
+  display: flex; flex-direction: column; gap: 4px;
+  background: #e5ddd5;
+  min-height: 420px;
+}
+
+.date-chip {
+  align-self: center;
+  background: rgba(255,255,255,0.75);
+  font-size: 11px; color: #555;
+  font-family: Arial, sans-serif;
+  padding: 3px 10px;
+  border-radius: 8px;
+  margin: 4px 0 8px;
+}
+
+.msg { display: flex; flex-direction: column; max-width: 78%; font-family: Arial, sans-serif; }
+.msg.in { align-self: flex-start; }
+.msg.out { align-self: flex-end; }
+
+.bubble {
+  padding: 6px 10px 4px;
+  border-radius: 8px;
+  font-size: 13px; line-height: 1.5;
+  color: #111;
+}
+.msg.in .bubble { background: white; border-top-left-radius: 0; }
+.msg.out .bubble { background: #dcf8c6; border-top-right-radius: 0; }
+
+.bubble-meta {
+  display: flex; align-items: center; justify-content: flex-end; gap: 3px;
+  margin-top: 2px;
+}
+.bubble-time { font-size: 10px; color: #888; }
+.tick { font-size: 12px; color: #53bdeb; }
+
+.typing-bubble {
+  background: white; border-radius: 8px; border-top-left-radius: 0;
+  padding: 10px 14px; display: flex; gap: 4px; align-items: center;
+  align-self: flex-start;
+}
+.dot {
+  width: 7px; height: 7px; border-radius: 50%; background: #aaa;
+  animation: bounce 1.2s infinite;
+}
+.dot:nth-child(2) { animation-delay: 0.2s; }
+.dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes bounce {
+  0%, 60%, 100% { transform: translateY(0); }
+  30% { transform: translateY(-5px); }
+}
+
+.istruzione-bubble {
+  background: #fff8e1;
+  border-left: 3px solid #f0a500;
+  border-radius: 0 8px 8px 0;
+  padding: 8px 10px;
+  font-size: 12px; color: #555;
+  font-family: Arial, sans-serif;
+  align-self: center;
+  max-width: 90%;
+  margin: 4px 0 8px;
+  line-height: 1.5;
+}
+.istruzione-bubble strong { color: #b07800; font-size: 11px; display: block; margin-bottom: 2px; }
+
+.input-bar {
+  background: #f0f0f0;
+  padding: 8px;
+  display: flex; align-items: center; gap: 8px;
+  border-top: 0.5px solid #ddd;
+}
+.chat-input {
+  flex: 1;
+  background: white;
+  border: none;
+  border-radius: 20px;
+  padding: 8px 14px;
+  font-size: 13px;
+  font-family: Arial, sans-serif;
+  color: #111;
+  outline: none;
+  resize: none;
+  min-height: 36px;
+  max-height: 90px;
+  line-height: 1.4;
+}
+.send-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: #075e54;
+  border: none; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; color: white; font-size: 16px;
+}
+.send-btn:hover { background: #054d44; }
+
+.reset-row { display: flex; justify-content: center; margin-top: 14px; }
+.reset-btn {
+  font-size: 12px; color: var(--color-text-secondary);
+  background: none; border: 0.5px solid var(--color-border-secondary);
+  border-radius: var(--border-radius-md); padding: 5px 14px; cursor: pointer;
+  font-family: Arial, sans-serif;
+}
+.reset-btn:hover { background: var(--color-background-secondary); }
+</style>
+
+<h2 class="sr-only" style="position:absolute;width:1px;height:1px;overflow:hidden;">Simulazione chat informale — task T3 scritto informale</h2>
+
+<div class="phone-wrap">
+  <div class="phone">
+    <div class="phone-header">
+      <div class="avatar">Ale</div>
+      <div class="contact-info">
+        <div class="contact-name">Ale</div>
+        <div class="contact-status">online</div>
+      </div>
+      <div class="header-icons">
+        <i class="ti ti-phone" aria-hidden="true"></i>
+        <i class="ti ti-dots-vertical" aria-hidden="true"></i>
+      </div>
+    </div>
+
+    <div class="messages-area" id="msg-area">
+      <div class="date-chip">oggi</div>
+      <div class="istruzione-bubble">
+        <strong>Istruzione del task</strong>
+        Scrivi a un amico/un'amica per raccontargli/le quello che hai appena visto nel video. Scrivi come faresti normalmente in chat.
+      </div>
+    </div>
+
+    <div class="input-bar">
+      <textarea class="chat-input" id="chat-input" placeholder="Scrivi un messaggio..." rows="1" oninput="autoResize(this)" onkeydown="handleKey(event)"></textarea>
+      <button class="send-btn" onclick="invia()" aria-label="Invia messaggio">
+        <i class="ti ti-send" aria-hidden="true"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="reset-row">
+  <button class="reset-btn" onclick="resetChat()">Ricomincia chat</button>
+</div>
+
+<script>
+var msgCount = 0;
+var risposte = [
+  "oddio davvero?? racconta tutto",
+  "e poi?? non mi lasciare in sospeso",
+  "assurdo... ma stavano bene?",
+  "ma dai!! e tu eri proprio lì?",
+  "capito grazie per avermelo detto"
+];
+
+function getNow() {
+  var d = new Date();
+  return d.getHours() + ':' + String(d.getMinutes()).padStart(2,'0');
+}
+
+function autoResize(el) {
+  el.style.height = 'auto';
+  el.style.height = Math.min(el.scrollHeight, 90) + 'px';
+}
+
+function handleKey(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); invia(); }
+}
+
+function invia() {
+  var input = document.getElementById('chat-input');
+  var testo = input.value.trim();
+  if (!testo) return;
+
+  var area = document.getElementById('msg-area');
+  var t = getNow();
+
+  var outDiv = document.createElement('div');
+  outDiv.className = 'msg out';
+  outDiv.innerHTML = '<div class="bubble">' + escHtml(testo) +
+    '<span style="display:inline-block;width:44px"></span>' +
+    '<div class="bubble-meta"><span class="bubble-time">' + t + '</span>' +
+    '<span class="tick"><i class="ti ti-checks" aria-hidden="true"></i></span></div></div>';
+  area.appendChild(outDiv);
+
+  input.value = '';
+  input.style.height = 'auto';
+  area.scrollTop = area.scrollHeight;
+
+  msgCount++;
+  if (msgCount <= risposte.length) {
+    var typing = document.createElement('div');
+    typing.className = 'typing-bubble';
+    typing.id = 'typing';
+    typing.innerHTML = '<div class="dot"></div><div class="dot"></div><div class="dot"></div>';
+    area.appendChild(typing);
+    area.scrollTop = area.scrollHeight;
+
+    setTimeout(function() {
+      var tr = document.getElementById('typing');
+      if (tr) tr.remove();
+      var resp = risposte[msgCount - 1];
+      var inDiv = document.createElement('div');
+      inDiv.className = 'msg in';
+      inDiv.innerHTML = '<div class="bubble">' + escHtml(resp) +
+        '<span style="display:inline-block;width:10px"></span>' +
+        '<div class="bubble-meta"><span class="bubble-time">' + getNow() + '</span></div></div>';
+      area.appendChild(inDiv);
+      area.scrollTop = area.scrollHeight;
+    }, 1200 + Math.random() * 800);
+  }
+}
+
+function escHtml(s) {
+  return s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/\n/g,'<br>');
+}
+
+function resetChat() {
+  msgCount = 0;
+  var area = document.getElementById('msg-area');
+  area.innerHTML =
+    '<div class="date-chip">oggi</div>' +
+    '<div class="istruzione-bubble"><strong>Istruzione del task</strong>Scrivi a un amico/un\'amica per raccontargli/le quello che hai appena visto nel video. Scrivi come faresti normalmente in chat.</div>';
+  document.getElementById('chat-input').value = '';
+}
+</script>
